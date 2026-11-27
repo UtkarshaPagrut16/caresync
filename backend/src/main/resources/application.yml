@@ -1,0 +1,53 @@
+
+# CareSync - PostgreSQL Configuration
+
+spring:
+  application:
+    name: caresync
+
+  config:
+    import: optional:file:./env.properties
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/caresync_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    show-sql: ${JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: true
+
+  jackson:
+    time-zone: Asia/Kolkata
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+  seed:
+    enabled: ${SEED_DEMO_DATA:false}
+    demo-password: ${DEMO_PASSWORD:}
+
+  bootstrap:
+    admin-email: ${ADMIN_EMAIL:}
+    admin-password: ${ADMIN_PASSWORD:}
+    admin-name: ${ADMIN_NAME:Clinic Administrator}
+
+logging:
+  level:
+    com.caresync: INFO

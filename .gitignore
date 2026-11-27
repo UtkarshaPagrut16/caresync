@@ -1,0 +1,21 @@
+# ---- Secrets (never commit) ----
+backend/env.properties
+frontend/.env
+frontend/.env.local
+*.env
+
+# ---- Java / Maven ----
+backend/target/
+*.class
+*.log
+
+# ---- Node / React ----
+frontend/node_modules/
+frontend/dist/
+
+# ---- IDEs / OS ----
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
